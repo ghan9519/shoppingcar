@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap demo</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    .step-circle {
+      background-color: white;
+      width: 40px;
+      height: 40px;
+    }
+
+    .my-progress {
+      height: 8px;
+      width: calc(100% - 20px * 2 - 8px);
+    }
+
+    .font-size-14 {
+      font-size: 14px;
+    }
+
+    /* 移除下拉選單icon */
+    .no-caret::after {
+      display: none;
+    }
+
+    .cursor-pointer{
+      cursor: pointer;
+    
+    }
+  </style>
+</head>
+
+<body class="bg-dark-subtle">
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="./img/bose_logocut.png" alt="Logo" width="100" height="24" class="d-inline-block align-text-top">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center justify-content-md-end" id="navbarSupportedContent">
+        <ul class="navbar-nav navbar-nav text-center">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">睡眠</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">故事</a>
+          </li>
+          <!-- 耳機 dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">耳機</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">消噪</a></li>
+              <li><a class="dropdown-item" href="#">無線</a></li>
+              <li><a class="dropdown-item" href="#">耳機</a></li>
+              <li><a class="dropdown-item" href="#">開放式耳機</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">選購全部</a></li>
+            </ul>
+          </li>
+          <!-- 揚聲器 dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">揚聲器</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">可攜式藍牙</a></li>
+              <li><a class="dropdown-item" href="#">家用音響</a></li>
+              <li><a class="dropdown-item" href="#">家庭影院系統</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">選購全部</a></li>
+            </ul>
+          </li>
+          <!-- 太陽眼鏡 dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">音樂太陽眼鏡</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">運動效能：運動款</a></li>
+              <li><a class="dropdown-item" href="#">雅緻貓眼設計：貓眼款</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">選購全部</a></li>
+            </ul>
+          </li>
+          <!-- 圖示 -->
+          <li class="nav-item ">
+            <a class="nav-link" href="#"><i class="bi bi-cart-check-fill"></i>
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle no-caret" href="#" role="button" data-bs-toggle="dropdown"
+              style="--bs-dropdown-toggle-icon: none;"><i class="bi bi-person-circle"></i></a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item " href="#">登入</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container my-4 ">
+    <div class="p-4 shadow bg-body-tertiary" style="width: 100%; max-width: 800px; height: auto; margin: auto;">
+      <img src="./img/" alt="">
+      <h5 class="pb-2 ">購物車</h5>
+      <!-- 進度條 -->
+      <div class="container w-100 py-5 border-bottom">
+        <div class="row mx-0">
+          <div class="col-3 position-relative px-0 text-center">
+            <div class="position-relative mb-2">
+              <div class="progress my-progress position-absolute top-50 start-100 translate-middle bg-dark-subtle">
+                <div class="progress-bar bg-success" style="width: 33%"></div>
+              </div>
+              <div
+                class="step-circle rounded-circle text-bg-success lead d-flex justify-content-center align-items-center mx-auto">
+                1</div>
+            </div>
+            <div class="font-size-14">確認購物車</div>
+          </div>
+          <div class="col-3 position-relative px-0 text-center">
+            <div class="position-relative mb-2 ">
+              <div class="progress my-progress position-absolute top-50 start-100 translate-middle bg-dark-subtle">
+                <div class="progress-bar bg-success" style="width: 0%"></div>
+              </div>
+              <div
+                class="step-circle rounded-circle bg-white lead d-flex justify-content-center align-items-center mx-auto">
+                2</div>
+            </div>
+            <div class="font-size-14">付款與運送方式</div>
+          </div>
+          <div class="col-3 position-relative px-0 text-center">
+            <div class="position-relative mb-2 ">
+              <div class="progress my-progress position-absolute top-50 start-100 translate-middle bg-dark-subtle">
+                <div class="progress-bar bg-success" style="width: 0%"></div>
+              </div>
+              <div
+                class="step-circle rounded-circle bg-white lead d-flex justify-content-center align-items-center mx-auto">
+                3</div>
+            </div>
+            <div class="font-size-14">填寫資料</div>
+          </div>
+          <div class="col-3 position-relative px-0 text-center">
+            <div class="position-relative mb-2 ">
+              <div
+                class="step-circle rounded-circle bg-white lead d-flex justify-content-center align-items-center mx-auto">
+                4</div>
+            </div>
+            <div class="font-size-14">完成訂購</div>
+          </div>
+        </div>
+      </div>
+      <h6 class="pb-2 pt-3">訂單明細</h6>
+      <!-- 購物清單 -->
+      <div>
+        <span class="d-flex align-items-center border-bottom pb-3 pt-3 justify-content-between">
+          <span class="d-flex">
+            <img src="./img/開放式耳機黑色.png" class="rounded shadow mx-2" style="width: 50px;height: 50px;">
+            <span class="d-flex align-items-center">Bose Ultra 開放式耳機</span>
+          </span>
+          <span class="d-flex justify-content-between" style="width: 170px;">
+            <span class="d-flex" style="width: 170px;">
+              <span class="cursor-pointer">-</span>
+              <span class="mx-2">
+                <input type="" style="width: 35px;">
+              </span>
+              <span class="cursor-pointer">+</span>
+            </span>
+            <span class="">NT$9,500</span>
+          </span>
+        </span>
+        <span class="d-flex align-items-center border-bottom pb-3 pt-3 justify-content-between">
+          <span class="d-flex">
+            <img src="./img/家庭娛樂系統白色.png" class="rounded shadow mx-2" style="width: 50px;height: 50px;">
+            <span class="d-flex align-items-center">Lifestyle 650 家庭娛樂系統</span>
+          </span>
+          <span class="d-flex justify-content-between" style="width: 170px;">
+            <span class="d-flex" style="width: 170px;">
+              <span class="cursor-pointer">-</span>
+              <span class="mx-2">
+                <input type="" style="width: 35px;">
+              </span>
+              <span class="cursor-pointer">+</span>
+            </span>
+            <span class="">NT$190,000</span>
+          </span>
+        </span>
+        <span class="d-flex align-items-center border-bottom pb-3 pt-3 justify-content-between">
+          <span class="d-flex">
+            <img src="./img/Bose QuietComfort Ultra 消噪耳機消光白.png" class="rounded shadow mx-2"
+              style="width: 50px;height: 50px;">
+            <span class="d-flex align-items-center">Bose Quiet Comfort Ultra 消噪耳機</span>
+          </span>
+          <span class="d-flex justify-content-between" style="width: 170px;">
+            <span class="d-flex" style="width: 170px;">
+              <span class="cursor-pointer">-</span>
+              <span class="mx-2">
+                <input type="" style="width: 35px;">
+              </span>
+              <span class="cursor-pointer">+</span>
+            </span>
+            <span class="">NT$15,800</span>
+          </span>
+        </span>
+        <div class="d-flex flex-row justify-content-end border-bottom pb-3 pt-3">
+          <span style="width: 150px;">
+            數量：<br>
+            小計：<br>
+            運費：<br>
+            總計：<br>
+          </span>
+          <span style="width: 100px;">
+            3<br>
+            NT$215,300<br>
+            NT$0<br>
+            NT$215,300<br>
+          </span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col d-flex align-items-center pt-3 ">
+          <span class="cursor-pointer" style="width: 105px;">
+            <i class="bi bi-arrow-left"></i>返回購物
+          </span>
+        </div>
+        <div class="col d-flex align-items-center justify-content-end pt-3">
+          <div class="d-grid gap-2 col-6" style="width: 111px;">
+            <button class="btn btn-primary" type="button">下一步</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 頁尾 -->
+  <footer class="container-fluid bg-body-tertiary mt-5">
+    <div class="container py-5">
+      <div class="row flex-column flex-md-row justify-content-lg-center text-center text-lg-center">
+        <!-- Logo -->
+        <div class="col mb-3 px-0">
+          <a class="navbar-brand" href="#">
+            <img src="./img/unnamed.jpg" alt="Logo" width="60" height="60">
+          </a>
+          <p>台灣地區</p>
+        </div>
+        <!-- 區塊 1～4 -->
+        <div class="col mb-3 px-5">
+          <p class="fs-6 fw-bold text">產品</p>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">耳機</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">揚聲器</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">耳機</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">揚聲器</a></li>
+          </ul>
+        </div>
+        <div class="col mb-3 px-5">
+          <p class="fs-6 fw-bold text">支援</p>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">技術支援</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">退換貨</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">技術支援</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">退換貨</a></li>
+          </ul>
+        </div>
+        <div class="col mb-3 px-5">
+          <p class="fs-6 fw-bold text">關於我們</p>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">品牌故事</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">合作計畫</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">品牌故事</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">合作計畫</a></li>
+          </ul>
+        </div>
+        <div class="col mb-3 px-5">
+          <p class="fs-6 fw-bold text ">關注我們</p>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Facebook</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Instagram</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Facebook</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- footer nav -->
+  <div class="container-fluid bg-body-tertiary mb-1 py-2 px-5 d-flex justify-content-between align-items-center">
+    <p class="mb-0 px-0 " style="line-height: 1;">© Bose Corporation 2025</p>
+    <div class="d-flex">
+      <a class="navbar-brand p-0 ms-2" href="#">
+        <img src="./img/facebook.png" alt="Facebook" width="23" height="23">
+      </a>
+      <a class="navbar-brand p-0 ms-2" href="#">
+        <img src="./img/twitter.png" alt="Twitter" width="30" height="30">
+      </a>
+      <a class="navbar-brand p-0 ms-2" href="#">
+        <img src="./img/instagram-logo-05.png" alt="Instagram" width="30" height="30">
+      </a>
+    </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
